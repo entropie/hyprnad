@@ -28,6 +28,7 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + Y", workspace_history.toggle)
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(uwsm .. "rofi -show run"))
 
+hl.bind(mainMod .. " + code:21", hl.dsp.exec_cmd("sinkswitch -toggle"))
 
 
 hl.bind(mainMod .. " + code:49", hl.dsp.exec_cmd("voiceio toggle")) -- Super+^
