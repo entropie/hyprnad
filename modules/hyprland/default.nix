@@ -143,6 +143,10 @@ in
       services.gvfs.enable = true;
       programs.hyprlock.enable = false;
 
+      fonts.packages = [
+        pkgs.nerd-fonts.symbols-only
+      ];
+
       environment.systemPackages =
         (with pkgs; [
           swaynotificationcenter
@@ -177,9 +181,9 @@ in
         ])
         ++ lib.optionals (config.networking.hostName == "xeno") [
           deviceBattery
-          (pkgs.writeShellScriptBin "mic-dot" ''
+          (pkgs.writeShellScriptBin "headset-status" ''
             export PATH=${lib.makeBinPath [ deviceBattery pkgs.pipewire pkgs.pulseaudio ]}:$PATH
-            exec ${pkgs.ruby}/bin/ruby ${./bin/mic-dot.rb}
+            exec ${pkgs.ruby}/bin/ruby ${./bin/headset-status.rb}
           '')
         ]
         ++ lib.optional cfg.plugins.hyprgamma.enable hyprgamma;
