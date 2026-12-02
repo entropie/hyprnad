@@ -29,6 +29,12 @@
       flake = false;
     };
 
+    hyprgrass = {
+      # Upstream compatibility pin for Hyprland v0.57.0.
+      url = "github:horriblename/hyprgrass/8ca1af717d5b4ea1215a781df52bcef02d7b15e6";
+      inputs.hyprland.follows = "hyprland";
+    };
+
   };
 
   outputs = inputs@{ self, ... }: {

@@ -53,6 +53,8 @@ in
       default = true;
     };
 
+    plugins.hyprgrass.enable = lib.mkEnableOption "Hyprgrass touchscreen gestures";
+
     user = lib.mkOption {
       type = lib.types.str;
       example = "mit";
@@ -186,7 +188,8 @@ in
             exec ${pkgs.ruby}/bin/ruby ${./bin/headset-status.rb}
           '')
         ]
-        ++ lib.optional cfg.plugins.hyprgamma.enable hyprgamma;
+        ++ lib.optional cfg.plugins.hyprgamma.enable hyprgamma
+        ++ lib.optional cfg.plugins.hyprgrass.enable inputs.hyprgrass.packages.${system}.default;
 
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";

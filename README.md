@@ -69,6 +69,7 @@ state version as configured.
 | `configDir` | `null` | Uses the configuration bundled with the flake. Set an absolute path to a writable copy of the full `config/hypr` directory to edit it in place. |
 | `desktopProfile` | Hostname if a matching Waybar config ships with the flake, otherwise `"default"` | Selects `waybar.<profile>.conf` and `waybar.<profile>.css`. Named profiles also use `hyprpaper.<profile>.conf`. The generic profile disables hyprpaper. |
 | `plugins.hyprgamma.enable` | `true` | Includes the gamma plugin in the system packages. If you disable it, also remove the load command from your copy of `custom.lua`. |
+| `plugins.hyprgrass.enable` | `false` | Installs Hyprgrass for touchscreen gestures. The bundled `custom.lua` loads it when installed. |
 
 For a profile that exists only in your checkout, set both `configDir` and
 `desktopProfile`. Host-specific Lua files use the actual hostname independently
