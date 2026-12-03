@@ -21,7 +21,11 @@ if hyprgrass_file then
 
         hl.config({
             plugin = {
-                hyprgrass = { resize_on_border_long_press = false },
+                hyprgrass = {
+                    resize_on_border_long_press = false,
+                    -- Let Hyprland finish native workspace swipes on touch-up.
+                    debug = { send_cancel = false },
+                },
             },
         })
 
