@@ -41,8 +41,43 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(uwsm .. " nautilus --new-window"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(uwsm .. "missioncenter"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(uwsm .. "powermenu"))
 
+local next_layout = {
+    master = "scrolling",
+    scrolling = "monocle",
+    monocle = "master",
+}
+
+local function active_workspace()
+    return hl.get_active_special_workspace() or hl.get_active_workspace()
+end
+
+hl.bind(mainMod .. " + SPACE", function()
+    local workspace = active_workspace()
+    if not workspace then
+        return
+    end
+
+    local layout = next_layout[workspace.tiled_layout] or "master"
+    hl.workspace_rule({
+        workspace = workspace.addressable_name,
+        layout = layout,
+    })
+    hl.notification.create({
+        text = "Layout: " .. layout,
+        timeout = 1500,
+        icon = "info",
+    })
+end)
+
+hl.bind(mainMod .. " + CTRL + SPACE", function()
+    local workspace = active_workspace()
+    if workspace and workspace.tiled_layout == "master" then
+        hl.dispatch(hl.dsp.layout("orientationcycle left top"))
+    end
+end)
+
 -- Magic workspace
-hl.bind(mainMod .. " + SPACE", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 
 
@@ -72,8 +107,21 @@ hl.bind("SUPER + N", function()
     hl.dispatch(hl.dsp.window.move({ direction = "up" }))
 end)
 
-hl.bind(mainMod .. " + j", hl.dsp.layout("cyclenext"))
-hl.bind(mainMod .. " + k", hl.dsp.layout("cycleprev"))
+local function cycle_window(forward)
+    local workspace = active_workspace()
+    if not workspace then
+        return
+    end
+
+    if workspace.tiled_layout == "master" or workspace.tiled_layout == "monocle" then
+        hl.dispatch(hl.dsp.layout(forward and "cyclenext" or "cycleprev"))
+    else
+        hl.dispatch(hl.dsp.window.cycle_next({ next = forward, tiled = true }))
+    end
+end
+
+hl.bind(mainMod .. " + j", function() cycle_window(true) end)
+hl.bind(mainMod .. " + k", function() cycle_window(false) end)
 
 hl.bind(mainMod .. " + h", hl.dsp.layout("mfact -0.05"), { repeating = true })
 hl.bind(mainMod .. " + l", hl.dsp.layout("mfact +0.05"), { repeating = true })
