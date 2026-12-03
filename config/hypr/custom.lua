@@ -15,10 +15,19 @@ if hyprgrass_file then
     hyprgrass_file:close()
     hl.plugin.load(hyprgrass_path)
     if hl.plugin.hyprgrass then
+        hl.on("hyprland.start", function()
+            hl.exec_cmd("uwsm-app -s s -t service -- kando")
+        end)
+
         hl.config({
             plugin = {
                 hyprgrass = { resize_on_border_long_press = false },
             },
+        })
+
+        hl.plugin.hyprgrass.bind({
+            pattern = { kind = "edge", origin = "d", direction = "u", fingers = 1 },
+            action = hl.dsp.exec_cmd("kando --trigger hyprnad-launcher"),
         })
     end
 end

@@ -189,6 +189,7 @@ in
           '')
         ]
         ++ lib.optional cfg.plugins.hyprgamma.enable hyprgamma
+        ++ lib.optional cfg.plugins.hyprgrass.enable pkgs.kando
         ++ lib.optional cfg.plugins.hyprgrass.enable inputs.hyprgrass.packages.${system}.default;
 
       environment.sessionVariables = {
