@@ -36,7 +36,8 @@ hl.bind(mainMod .. " + SHIFT + code:49", hl.dsp.exec_cmd("dicta toggle_talk --mo
 
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
 
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(uwsm .. " nautilus --new-window"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(uwsm .. " luciole"))
+-- hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(uwsm .. " nautilus --new-window"))
 
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(uwsm .. "missioncenter"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(uwsm .. "powermenu"))
